@@ -3,21 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hello There!</title>
+    <title>Premium Experience</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
     <style>
         :root {
             --primary-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
-            --bg-dark: #0f172a;
+            --bg-dark: #070b14;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
             --text-main: #f8fafc;
             --text-muted: #94a3b8;
         }
 
-        body {
+        * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
+        }
+
+        body {
             height: 100vh;
             display: flex;
             align-items: center;
@@ -26,70 +32,161 @@
             font-family: 'Outfit', sans-serif;
             color: var(--text-main);
             overflow: hidden;
+            position: relative;
         }
 
-        .container {
-            text-align: center;
+        /* Glassmorphism Background Elements */
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.15;
+            z-index: 0;
+        }
+
+        .circle-1 {
+            width: 400px;
+            height: 400px;
+            background: #6366f1;
+            top: -10%;
+            left: -5%;
+            animation: move-1 15s infinite alternate ease-in-out;
+        }
+
+        .circle-2 {
+            width: 500px;
+            height: 500px;
+            background: #ec4899;
+            bottom: -15%;
+            right: -5%;
+            animation: move-2 18s infinite alternate ease-in-out;
+        }
+
+        .circle-3 {
+            width: 300px;
+            height: 300px;
+            background: #a855f7;
+            top: 40%;
+            left: 50%;
+            animation: move-3 12s infinite alternate ease-in-out;
+        }
+
+        @keyframes move-1 {
+            from { transform: translate(0, 0); }
+            to { transform: translate(100px, 150px); }
+        }
+
+        @keyframes move-2 {
+            from { transform: translate(0, 0); }
+            to { transform: translate(-150px, -100px); }
+        }
+
+        @keyframes move-3 {
+            from { transform: translate(-50%, -50%); }
+            to { transform: translate(0%, 20%); }
+        }
+
+        /* Main Card */
+        .glass-card {
             position: relative;
-            z-index: 1;
+            z-index: 10;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 3rem;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            animation: card-appear 1s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px) scale(1.01);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        @keyframes card-appear {
+            from { opacity: 0; transform: translateY(40px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
         }
 
         h1 {
-            font-size: 5rem;
+            font-size: 4rem;
             font-weight: 600;
-            margin-bottom: 0.5rem;
+            margin-bottom: 1rem;
             background: var(--primary-gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            animation: fadeInDown 1s ease-out;
             letter-spacing: -0.02em;
+            line-height: 1.1;
         }
 
         p {
-            font-size: 1.5rem;
+            font-size: 1.25rem;
             color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            line-height: 1.6;
             font-weight: 300;
-            animation: fadeInUp 1s ease-out 0.3s both;
         }
 
-        .circle {
-            position: absolute;
-            width: 300px;
-            height: 300px;
-            border-radius: 50%;
+        /* Premium Button */
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: white;
+            text-decoration: none;
             background: var(--primary-gradient);
-            filter: blur(80px);
-            opacity: 0.15;
-            z-index: -1;
-            animation: glow 8s infinite alternate;
+            border-radius: 14px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.3);
+            position: relative;
+            overflow: hidden;
         }
 
-        @keyframes fadeInDown {
-            from { opacity: 0; transform: translateY(-30px); }
-            to { opacity: 1; transform: translateY(0); }
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
         }
 
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: translateY(0); }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 25px -5px rgba(99, 102, 241, 0.4);
+            filter: brightness(1.1);
         }
 
-        @keyframes glow {
-            from { transform: scale(1) translate(-10%, -10%); }
-            to { transform: scale(1.2) translate(10%, 10%); }
+        .btn:hover::after {
+            left: 100%;
         }
 
-        @media (max-width: 768px) {
+        /* Responsiveness */
+        @media (max-width: 640px) {
             h1 { font-size: 3rem; }
+            .glass-card { padding: 2rem; }
             p { font-size: 1.1rem; }
         }
     </style>
 </head>
 <body>
-    <div class="circle"></div>
-    <div class="container">
-        <h1>Hello World</h1>
-        <p>Welcome to your stylish new starting point.</p>
+    <div class="circle circle-1"></div>
+    <div class="circle circle-2"></div>
+    <div class="circle circle-3"></div>
+
+    <div class="glass-card">
+        <h1>Welcome</h1>
+        <p>Experience the future of interface design with glassmorphism and fluid animations.</p>
+        <a href="#" class="btn">Get Started</a>
     </div>
 </body>
 </html>
